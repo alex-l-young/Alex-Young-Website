@@ -401,7 +401,7 @@ $('daily').onclick=daily;$('start').onclick=$('again').onclick=practice;$('lock'
 $('quit').onclick=$('setup').onclick=()=>{save();S=home();show()};
 all('#home input').forEach(r=>r.onchange=()=>{P[r.name]=r.name==='n'?+r.value:r.value;store.set(r.name,r.value);bestLine()});
 $('copy').onclick=async()=>{
-  const A='↑↗→↘↓↙←↖',t=`Whirldle ${S.day?'#'+S.day:'practice'} (${S.mode}) ${fmt(sum())}/${fmt(S.n*1000)}\n`+S.log.map(r=>`${A[Math.round(((r.e+360)%360)/45)%8]} ${Math.round(Math.abs(r.e))}°`).join('\n');
+  const A='↑↗→↘↓↙←↖',t=`Whirldle ${S.day?'#'+S.day:'practice'} (${S.mode}) ${fmt(sum())}/${fmt(S.n*1000)}\n`+S.log.map(r=>`${A[Math.round(((r.e+360)%360)/45)%8]} ${Math.round(Math.abs(r.e))}°`).join('\n')+'\n\nhttps://alex-l-young.github.io/Alex-Young-Website/projects/whirldle/whirldle.html';
   try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Couldn’t copy'}
 };
 
